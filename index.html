@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pulse Fit — Fitness Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ======================= APP SHELL ======================= -->
+<div class="app">
+
+  <!-- Sidebar / bottom nav -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-brand">
+      <span class="pulse-dot"></span>
+      <span class="brand-text">Pulse Fit</span>
+    </div>
+    <ul class="nav-list">
+      <li><button class="nav-btn is-active" data-view="dashboard"><span class="nav-ico">◎</span><span>Dashboard</span></button></li>
+      <li><button class="nav-btn" data-view="log"><span class="nav-ico">＋</span><span>Log Activity</span></button></li>
+      <li><button class="nav-btn" data-view="bmi"><span class="nav-ico">⚖</span><span>BMI Calculator</span></button></li>
+      <li><button class="nav-btn" data-view="food"><span class="nav-ico">✿</span><span>Food Ideas</span></button></li>
+      <li><button class="nav-btn" data-view="exercise"><span class="nav-ico">↝</span><span>Exercises</span></button></li>
+      <li><button class="nav-btn" data-view="goals"><span class="nav-ico">✓</span><span>Goals</span></button></li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section class="view is-active" id="view-dashboard">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h1 id="today-date">Dashboard</h1>
+        </div>
+      </header>
+
+      <!-- Ring summary -->
+      <div class="ring-grid">
+        <div class="ring-card">
+          <svg class="ring" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" id="ring-steps" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-value" id="val-steps">0</span>
+            <span class="ring-name">Steps</span>
+          </div>
+          <p class="ring-goal" id="goal-steps-text">of 10,000</p>
+        </div>
+
+        <div class="ring-card">
+          <svg class="ring" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill accent-2" id="ring-calories" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-value" id="val-calories">0</span>
+            <span class="ring-name">Calories</span>
+          </div>
+          <p class="ring-goal" id="goal-calories-text">of 500 kcal</p>
+        </div>
+
+        <div class="ring-card">
+          <svg class="ring" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill accent-3" id="ring-duration" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-value" id="val-duration">0</span>
+            <span class="ring-name">Minutes</span>
+          </div>
+          <p class="ring-goal" id="goal-duration-text">of 60 min</p>
+        </div>
+      </div>
+
+      <!-- Weekly totals strip -->
+      <div class="stat-strip">
+        <div class="stat-pill">
+          <span class="stat-num" id="week-steps">0</span>
+          <span class="stat-cap">Weekly steps</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="week-calories">0</span>
+          <span class="stat-cap">Weekly calories</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="week-duration">0</span>
+          <span class="stat-cap">Weekly minutes</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="week-workouts">0</span>
+          <span class="stat-cap">Workouts logged</span>
+        </div>
+      </div>
+
+      <!-- Recent activity list -->
+      <div class="card">
+        <div class="card-head-row">
+          <h3>Recent activity</h3>
+          <button class="btn-ghost" data-view="log">+ Add new</button>
+        </div>
+        <ul class="activity-list" id="recent-activity-list">
+          <li class="empty-state">No activity logged yet. Add your first workout!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- LOG ACTIVITY ---------- -->
+    <section class="view" id="view-log">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Log</p>
+          <h1>Add an activity</h1>
+        </div>
+      </header>
+
+      <div class="card form-card">
+        <form id="activity-form">
+          <div class="field">
+            <label for="input-type">Exercise type</label>
+            <input type="text" id="input-type" placeholder="e.g. Running, Cycling, Yoga" required list="type-suggestions" />
+            <datalist id="type-suggestions">
+              <option value="Walking"></option>
+              <option value="Running"></option>
+              <option value="Cycling"></option>
+              <option value="Swimming"></option>
+              <option value="Yoga"></option>
+              <option value="Strength Training"></option>
+              <option value="HIIT"></option>
+            </datalist>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="input-duration">Duration (minutes)</label>
+              <input type="number" id="input-duration" min="0" step="1" placeholder="30" required />
+            </div>
+            <div class="field">
+              <label for="input-calories">Calories burned</label>
+              <input type="number" id="input-calories" min="0" step="1" placeholder="200" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="input-steps">Steps taken</label>
+              <input type="number" id="input-steps" min="0" step="1" placeholder="3000" />
+            </div>
+            <div class="field">
+              <label for="input-date">Date</label>
+              <input type="date" id="input-date" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Log activity</button>
+          <p class="form-msg" id="log-msg" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>All logged activities</h3>
+        <ul class="activity-list" id="full-activity-list">
+          <li class="empty-state">Nothing here yet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- BMI CALCULATOR ---------- -->
+    <section class="view" id="view-bmi">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Check-in</p>
+          <h1>BMI Calculator</h1>
+        </div>
+      </header>
+
+      <div class="card form-card">
+        <form id="bmi-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="input-height">Height (cm)</label>
+              <input type="number" id="input-height" min="0" step="0.1" placeholder="165" required />
+            </div>
+            <div class="field">
+              <label for="input-weight">Weight (kg)</label>
+              <input type="number" id="input-weight" min="0" step="0.1" placeholder="60" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Calculate BMI</button>
+        </form>
+      </div>
+
+      <div class="card bmi-result" id="bmi-result" hidden>
+        <div class="bmi-headline">
+          <div class="bmi-number">
+            <span id="bmi-value">--</span>
+            <span class="bmi-cat" id="bmi-category">--</span>
+          </div>
+          <div class="bmi-scale">
+            <div class="bmi-scale-track">
+              <span class="bmi-scale-marker" id="bmi-marker"></span>
+            </div>
+            <div class="bmi-scale-labels">
+              <span>Underweight</span>
+              <span>Normal</span>
+              <span>Overweight</span>
+              <span>Obese</span>
+            </div>
+          </div>
+        </div>
+        <p class="bmi-explanation" id="bmi-explanation"></p>
+
+        <div class="tip-grid">
+          <div class="tip-box">
+            <h4>Exercise recommendations</h4>
+            <ul id="bmi-exercise-tips"></ul>
+          </div>
+          <div class="tip-box">
+            <h4>Food suggestions</h4>
+            <ul id="bmi-food-tips"></ul>
+          </div>
+          <div class="tip-box">
+            <h4>Daily water intake</h4>
+            <p class="water-amount"><span id="bmi-water">--</span> L / day</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FOOD SUGGESTIONS ---------- -->
+    <section class="view" id="view-food">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Nourish</p>
+          <h1>Food Suggestions</h1>
+        </div>
+      </header>
+      <div class="suggestion-grid" id="food-suggestion-grid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- ---------- EXERCISE SUGGESTIONS ---------- -->
+    <section class="view" id="view-exercise">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Move</p>
+          <h1>Exercise Suggestions</h1>
+        </div>
+      </header>
+      <div class="suggestion-grid" id="exercise-suggestion-grid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- ---------- GOALS ---------- -->
+    <section class="view" id="view-goals">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Targets</p>
+          <h1>Daily Goals</h1>
+        </div>
+      </header>
+
+      <div class="card form-card">
+        <form id="goals-form">
+          <div class="field">
+            <label for="goal-steps">Daily step goal</label>
+            <input type="number" id="goal-steps" min="0" step="100" />
+          </div>
+          <div class="field">
+            <label for="goal-calories">Daily calorie goal (kcal)</label>
+            <input type="number" id="goal-calories" min="0" step="10" />
+          </div>
+          <div class="field">
+            <label for="goal-duration">Daily workout duration goal (minutes)</label>
+            <input type="number" id="goal-duration" min="0" step="5" />
+          </div>
+          <button type="submit" class="btn-primary">Save goals</button>
+          <p class="form-msg" id="goals-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-nav" aria-label="Primary mobile">
+  <button class="mnav-btn is-active" data-view="dashboard"><span>◎</span></button>
+  <button class="mnav-btn" data-view="log"><span>＋</span></button>
+  <button class="mnav-btn" data-view="bmi"><span>⚖</span></button>
+  <button class="mnav-btn" data-view="food"><span>✿</span></button>
+  <button class="mnav-btn" data-view="exercise"><span>↝</span></button>
+  <button class="mnav-btn" data-view="goals"><span>✓</span></button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

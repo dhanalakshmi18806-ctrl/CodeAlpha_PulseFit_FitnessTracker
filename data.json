@@ -1,0 +1,40 @@
+{
+  "activities": [
+    {
+      "id": "97205650-9a42-4a26-b8f8-48ab4cec6160",
+      "type": "Walking",
+      "duration": 30.0,
+      "calories": 200.0,
+      "steps": 3000,
+      "date": "2026-07-11",
+      "created_at": "2026-07-11T15:19:04.122184"
+    },
+    {
+      "id": "2f155420-d5ee-4a5e-a184-93314367c7ce",
+      "type": "Walking",
+      "duration": 20.0,
+      "calories": 123.0,
+      "steps": 1234,
+      "date": "2026-07-10",
+      "created_at": "2026-07-11T15:27:41.147025"
+    },
+    {
+      "id": "199a40e4-f26f-4fbb-9398-0443704db4dd",
+      "type": "Cycling",
+      "duration": 10.0,
+      "calories": 78.0,
+      "steps": 200,
+      "date": "2026-07-09",
+      "created_at": "2026-07-11T15:28:51.594341"
+    }
+  ],
+  "goals": {
+    "steps": 10000.0,
+    "calories": 500.0,
+    "duration": 60.0
+  },
+  "profile": {
+    "height_cm": 146.0,
+    "weight_kg": 41.0
+  }
+}
